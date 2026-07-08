@@ -1,0 +1,61 @@
+# Credentials
+ESP32/arduino_secrets.h
+google_calendar_python_server/service_account.json
+
+# Blender files
+*.blend1
+*.blend2
+*.blend3
+/autosave/
+**/__pycache__
+
+# =========================================================================
+# KiCad Gitignore Template
+# =========================================================================
+
+# Temporary, backup, and autosave files
+*.000
+*.bak
+*.bck
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*.sch-bak
+*-backups
+*-cache*
+*-bak
+*-bak*
+*~
+~*
+_autosave-*
+\#auto_saved_files\#
+*.tmp
+*-save.pro
+*-save.kicad_pcb
+fp-info-cache
+~*.lck
+
+# Local project settings (contains window layouts, local zoom settings, etc.)
+*.kicad_prl
+
+# Local git-based history (KiCad 9.0+)
+.history/
+
+# Netlist files (exported from Eeschema)
+*.net
+
+# Autorouter files (exported from Pcbnew)
+*.dsn
+*.ses
+
+# Footprint association files
+*.cmp
+
+# Exported BOM files (optional, ignore if you want to generate them on the fly)
+*.xml
+*.csv
+*.tsv
+
+# Manufactured/Output files (Uncomment if you don't want to track Gerbers)
+# gerbers/
+# *.gbr
+# *.drl
