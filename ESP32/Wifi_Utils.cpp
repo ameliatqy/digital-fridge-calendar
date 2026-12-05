@@ -32,22 +32,32 @@ char pass[] = SECRET_PASS;    // your network password (use for WPA, or use as k
 int keyIndex = 0;            // your network key index number (needed only for WEP)
 
 /* -------------------------------------------------------------------------- */
-void connect_to_wifi() {
+bool connect_to_wifi() {
 /* -------------------------------------------------------------------------- */
   WiFi.mode(WIFI_STA);
-  if(WiFi.status() != WL_CONNECTED){
-    // Connect to WPA/WPA2 network. Change this line if using open or WEP network:
-    WiFi.begin(ssid, pass);
-
-    while (WiFi.waitForConnectResult() != WL_CONNECTED) {
-      Serial.println("Attempting to connect to SSID: ");
-      Serial.println(ssid);
-      // wait 10 seconds for connection:
-      delay(10000);
-    }
+  if (WiFi.status() == WL_CONNECTED) {
+    printWifiStatus();
+    return true;
   }
-  
-  printWifiStatus();
+
+  WiFi.begin(ssid, pass);
+
+  unsigned long startAttemptTime = millis();
+  const unsigned long timeoutMs = 15000; // 15-second max timeout
+
+  while (WiFi.status() != WL_CONNECTED && (millis() - startAttemptTime) < timeoutMs) {
+    delay(250);
+  }
+
+  if (WiFi.status() == WL_CONNECTED) {
+    printWifiStatus();
+    return true;
+  }
+
+  Serial.println("WiFi connection timed out.");
+  WiFi.disconnect(true);
+  WiFi.mode(WIFI_OFF);
+  return false;
 }
 
 /* -------------------------------------------------------------------------- */
